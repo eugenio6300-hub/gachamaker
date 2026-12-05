@@ -1,6 +1,5 @@
 /* 모바일 배치 (폭 760px 이하). PC 화면에는 영향 없음
    위: 캔버스 + 재생 바 (스크롤해도 위에 고정) / 아래: 탭과 패널. 오른쪽 속성창은 "속성" 탭으로 */
-.tab[data-id=props] { display: none; }
 
 @media (max-width: 760px) {
   body { overflow: auto; height: auto; min-height: 100%; }
@@ -21,11 +20,9 @@
   /* 탭 + 패널 */
   #left { order: 2; border: 0; overflow: visible; }
   #right { order: 3; border: 0; overflow: visible; display: none; }
-  body.props-on #right { display: block; }
-  body.props-on #tabbody { display: none; }
   #tabs { overflow-x: auto; position: static; scrollbar-width: none; }
   #tabs::-webkit-scrollbar { display: none; }
-  .tab, .tab[data-id=props] { display: block; flex: none; padding: 12px 14px; font-size: 14px; white-space: nowrap; }
+  .tab { display: block; flex: none; padding: 12px 14px; font-size: 14px; white-space: nowrap; }
 
   /* 손가락으로 누르기 쉽게 + 아이폰에서 입력칸 누를 때 화면 확대 방지(16px) */
   input, select, textarea { font-size: 16px; min-height: 36px; }
@@ -38,4 +35,9 @@
   .trow select { min-height: 32px; font-size: 14px; }
   .slotgrid { grid-template-columns: repeat(2, 1fr); }
   .hint { font-size: 12.5px; }
+  /* 레이어 아래에 펼쳐지는 속성 편집 */
+  .ltog { margin-left: auto; color: var(--dim); padding: 0 4px; }
+  .litem { padding: 10px; }
+  .linsp { margin: 2px 0 8px; border: 1px solid var(--accent); border-radius: 8px; background: var(--panel); overflow: hidden; }
+  .linsp .insp-title { padding: 10px 12px; font-size: 13px; }
 }

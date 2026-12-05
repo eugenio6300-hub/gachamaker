@@ -38,7 +38,9 @@
         return;
       }
       const hit = GM.Renderer.hitTest(p.x, p.y);
+      const changed = (hit ? hit.id : null) !== S.selectedId;
       GM.Layers.select(hit ? hit.id : null);
+      if (hit && changed) GM.emit('canvas-select'); // 모바일: 레이어 탭에서 속성 펼치기
       if (!hit) return;
       drag = { l: hit, sx: p.x, sy: p.y, ox: hit.x, oy: hit.y };
       canvas.setPointerCapture(e.pointerId);

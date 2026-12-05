@@ -1,10 +1,23 @@
-/* 왼쪽 탭 1: 레이어 목록 + 추가(텍스트 / 외부 타이포 이미지 / 일러스트) */
+/* 왼쪽 탭: 레이어 목록 + 추가(텍스트 / 타이포 / 이미지)
+   모바일: 레이어를 누르면 바로 아래에 속성 편집이 펼쳐짐(토글). PC는 오른쪽 속성창 그대로 */
 (function () {
   const GM = window.GM;
   const { el, pickFile } = GM.UI;
   const S = GM.State;
 
+  const mq = matchMedia('(max-width: 760px)');
+  const isMobile = () => mq.matches;
+  const ICON = { text: 'T', card: '▤', stars: '★', button: '◉', tengrid: '▦', typo: 'Ŧ', image: '▣' };
+  let open = true; // 모바일: 선택한 레이어의 속성을 펼쳐둘지
+  let INSP = null, RIGHT = null; // 속성창과 PC 오른쪽 자리 (처음에 한 번 잡아둠: 옮긴 뒤엔 id로 못 찾을 수 있음)
+
+  /* 속성창(#inspector)을 제자리(PC 오른쪽)로 돌려놓기 */
+  function homeInspector() {
+    if (INSP && RIGHT && INSP.parentNode !== RIGHT) RIGHT.append(INSP);
+  }
+
   function build() {
+    INSP = document.getElementById('inspector'); RIGHT = document.getElementById('right');
     const list = el('div', { class: 'layerlist' });
     const btn = (t, fn, title) => el('button', { class: 'btn sm', text: t, title, onclick: fn });
     const sel = () => S.selectedId;
@@ -22,22 +35,50 @@
       btn('복제', () => sel() && GM.Layers.duplicate(sel())),
       btn('삭제', () => sel() && GM.Layers.remove(sel())));
 
-    function refresh() {
-      list.replaceChildren();
-      [...S.layers].reverse().forEach((l) => {
-        list.append(el('div', {
-          class: 'litem' + (l.id === S.selectedId ? ' on' : ''),
-          onclick: () => GM.Layers.select(l.id),
-        }, el('span', { class: 'ltype', text: { text: 'T', card: '▤', stars: '★', button: '◉', tengrid: '▦', typo: 'Ŧ', image: '▣' }[l.type] }), el('span', { class: 'lname', text: l.name })));
-      });
-      if (!S.layers.length) list.append(el('div', { class: 'hint', text: '레이어가 없습니다. 위 버튼으로 추가하세요.' }));
+    function tap(l) {
+      if (isMobile() && l.id === S.selectedId) { open = !open; refresh(); return; } // 같은 레이어를 다시 누르면 접기/펼치기
+      open = true;
+      GM.Layers.select(l.id);
     }
 
-    GM.on('structure', refresh); GM.on('select', refresh); GM.on('names', refresh);
+    function refresh() {
+      const mobile = isMobile();
+      list.replaceChildren();
+      let slot = null;
+      [...S.layers].reverse().forEach((l) => {
+        const on = l.id === S.selectedId;
+        list.append(el('div', { class: 'litem' + (on ? ' on' : ''), 'data-id': l.id, onclick: () => tap(l) },
+          el('span', { class: 'ltype', text: ICON[l.type] || '▣' }), el('span', { class: 'lname', text: l.name }),
+          mobile ? el('span', { class: 'ltog', text: on && open ? '▾' : '▸' }) : null));
+        if (mobile && on && open) { slot = el('div', { class: 'linsp' }); list.append(slot); }
+      });
+      if (!S.layers.length) list.append(el('div', { class: 'hint', text: '레이어가 없습니다. 위 버튼으로 추가하세요.' }));
+      if (slot && INSP) slot.append(INSP);
+      else homeInspector();
+    }
+
+    /* 이름만 바뀔 때는 목록을 다시 만들지 않음 (입력 중인 칸이 닫히지 않게) */
+    function renameOnly() {
+      S.layers.forEach((l) => { const n = list.querySelector(`.litem[data-id="${l.id}"] .lname`); if (n) n.textContent = l.name; });
+    }
+
+    GM.on('structure', refresh); GM.on('select', refresh); GM.on('names', renameOnly);
+    mq.addEventListener('change', refresh);
     const root = el('div', { class: 'panel' }, bar, list, ops,
-      el('div', { class: 'hint', text: '캔버스에서 드래그로 이동 · 방향키 미세 이동(Shift=10px) · Delete 삭제' }));
-    return { root, refresh };
+      el('div', { class: 'hint', text: '캔버스에서 드래그로 이동 · 방향키 미세 이동(Shift=10px) · Delete 삭제 · 모바일: 레이어를 누르면 속성이 펼쳐지고, 다시 누르면 접힙니다' }));
+    return { root, refresh, open: () => { open = true; } };
   }
 
-  GM.PanelLayers = { build };
+  /* 모바일: 펼쳐진 속성창이 캔버스 아래로 보이게 스크롤 */
+  function scrollToOpen() {
+    requestAnimationFrame(() => {
+      const box = document.querySelector('.linsp') || document.querySelector('.litem.on');
+      if (!box) return;
+      const top = box.previousElementSibling ? box.previousElementSibling.getBoundingClientRect().top : box.getBoundingClientRect().top;
+      const center = document.getElementById('center').getBoundingClientRect().bottom;
+      window.scrollBy({ top: top - center - 8, behavior: 'smooth' });
+    });
+  }
+
+  GM.PanelLayers = { build, isMobile, scrollToOpen };
 })();

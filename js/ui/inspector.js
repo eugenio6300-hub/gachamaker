@@ -12,7 +12,7 @@
 
   function commonSecs(F, l) {
     return [
-      section('위치 / 변형', true,
+      section('위치 / 변형', !GM.PanelLayers.isMobile(), // 모바일은 접어서 글자 편집이 바로 보이게
         F.text('이름', { silent: true, get: () => l.name, set: (v) => { l.name = v; GM.emit('names'); } }),
         F.num('X', { get: () => l.x, set: (v) => { l.x = v; } }),
         F.num('Y', { get: () => l.y, set: (v) => { l.y = v; } }),

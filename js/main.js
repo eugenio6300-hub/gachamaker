@@ -13,13 +13,10 @@
     { id: 'layers', label: '레이어', panel: GM.PanelLayers.build() },
     { id: 'slots', label: '아이콘', panel: GM.PanelSlots.build() },
     { id: 'stage', label: '스테이지', panel: GM.PanelStage.build() },
-    // 모바일 전용 탭: 오른쪽 속성창을 보여줌 (PC에서는 숨김)
-    { id: 'props', label: '속성', panel: { root: GM.UI.el('div'), refresh() {} } },
   ];
   const nav = $('tabs'), body = $('tabbody');
-  function show(id) {
+  let show = function (id) {
     nav.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
-    document.body.classList.toggle('props-on', id === 'props');
     body.replaceChildren(tabs.find((t) => t.id === id).panel.root);
     tabs.find((t) => t.id === id).panel.refresh();
   }
@@ -29,11 +26,16 @@
   });
   show('card');
 
-  /* 모바일: 속성 탭 이름에 선택한 레이어 표시 */
-  const propsTab = nav.querySelector('[data-id=props]');
-  GM.on('select', () => { const l = GM.Layers.selected(); propsTab.textContent = l ? '속성 · ' + l.name : '속성'; });
-  /* 화면이 넓어지면(PC) 속성 탭 상태를 풀어줌 */
-  matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches && document.body.classList.contains('props-on')) show('card'); });
+  /* 모바일: 캔버스에서 레이어를 누르면 레이어 탭으로 가서 그 레이어의 속성을 펼침 */
+  let current = 'card';
+  const showRaw = show;
+  show = (id) => { current = id; showRaw(id); };
+  GM.on('canvas-select', () => {
+    if (!GM.PanelLayers.isMobile() || !GM.Layers.selected()) return;
+    tabs.find((t) => t.id === 'layers').panel.open();
+    if (current !== 'layers') show('layers'); else tabs.find((t) => t.id === 'layers').panel.refresh();
+    GM.PanelLayers.scrollToOpen();
+  });
 
   GM.Inspector.build($('inspector'));
   GM.TimelineBar.build($('timeline'));
