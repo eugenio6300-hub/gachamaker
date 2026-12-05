@@ -11,7 +11,7 @@
   const isOpen = () => !!root && !root.classList.contains('hidden');
   const changed = () => { GM.emit('render'); GM.Store.save(); };
 
-  function addBlock(b) { cur().blocks.push(b); TC().select(b.id); if (b.type === 'text') GM.Fonts.ensure(b); refreshLeft(); changed(); }
+  function addBlock(b) { GM.Layers.ensureHome(b); cur().blocks.push(b); TC().select(b.id); if (b.type === 'text') GM.Fonts.ensure(b); refreshLeft(); changed(); }
 
   function removeBlock(id) {
     const t = cur(), i = t.blocks.findIndex((b) => b.id === id);

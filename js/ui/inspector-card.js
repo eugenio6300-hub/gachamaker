@@ -15,6 +15,7 @@
         F.num('확대', { step: 0.05, min: 0.3, max: 4, get: () => l.artScale, set: (v) => { l.artScale = v; } }),
         F.num('X 이동', { get: () => l.artX, set: (v) => { l.artX = v; } }),
         F.num('Y 이동', { get: () => l.artY, set: (v) => { l.artY = v; } }),
+        el('button', { class: 'btn sm', text: '↺ 일러 위치·확대 초기화', onclick: () => { l.artScale = 1; l.artX = 0; l.artY = 0; F.refresh(); GM.emit('render'); } }),
         F.check('반짝임(샤인)', { get: () => l.shine, set: (v) => { l.shine = v; } }),
         el('div', { class: 'hint', text: '일러스트는 화면 비율에 맞춰 꽉 채워집니다. 가로 16:9 이미지를 권장합니다.' })),
       section('내 프레임 이미지(선택)', false,

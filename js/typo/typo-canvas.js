@@ -113,7 +113,7 @@
   function select(id) { E.sel = id; GM.emit('typo-select'); render(); }
 
   function key(e) {
-    if (!GM.TypoEditor.isOpen()) return;
+    if (!GM.TypoEditor.isOpen() || GM.Modal.isOpen()) return; // 자르기 창 등 팝업이 떠 있으면 무시
     const tag = (document.activeElement && document.activeElement.tagName) || '';
     if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
     const b = selBlock();

@@ -39,6 +39,8 @@
     GM.Char.ensureLayers();
     GM.RoleIcon.ensureLayer();
     GM.Char.ensureLine();
+    S.layers.forEach(GM.Layers.ensureHome); // 처음 위치 기억 (위치 초기화용)
+    S.typos.forEach((t) => t.blocks.forEach(GM.Layers.ensureHome));
     S.layers.forEach((l) => { // 단발 전용 / 카드형 전용 레이어 표시 (이전 버전 저장본 대응)
       if ((l.type === 'card' && l.role !== 'lobbyBg') || l.type === 'stars' || l.role === 'name') l.mode = 'single';
       if (!l.game && ((l.type === 'card' && !l.role) || l.role === 'name' || l.type === 'stars')) l.game = 'card';

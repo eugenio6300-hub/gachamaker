@@ -26,8 +26,9 @@
         el('div', { class: 'btnrow' },
           el('button', { class: 'btn sm', text: '가로 가운데', onclick: () => { b.x = 0; F.refresh(); rerender(); GM.emit('render'); } }),
           el('button', { class: 'btn sm', text: '세로 가운데', onclick: () => { b.y = 0; F.refresh(); rerender(); GM.emit('render'); } }),
-          el('button', { class: 'btn sm', text: '회전 0°', onclick: () => { b.rotation = 0; F.refresh(); rerender(); GM.emit('render'); } }))),
-      ...(b.type === 'text' ? GM.Inspector.textSecs(F, b) : []));
+          el('button', { class: 'btn sm', text: '회전 0°', onclick: () => { b.rotation = 0; F.refresh(); rerender(); GM.emit('render'); } }),
+          el('button', { class: 'btn sm', text: '↺ 위치 초기화', onclick: () => { GM.Layers.ensureHome(b); GM.Layers.resetPos(b); F.refresh(); rerender(); } }))),
+      ...(b.type === 'text' ? GM.Inspector.textSecs(F, b) : [section('이미지', true, el('div', { class: 'btnrow' }, GM.Crop.button(() => b.ref, (r) => { b.ref = r; GM.TypoCanvas.render(); })))]));
   }
 
   GM.on('typo-props', () => F && F.refresh());

@@ -26,6 +26,7 @@
       return el('label', { class: 'frow' }, el('span', { class: 'flabel', text: label }), el('div', { class: 'srow' }, r, n));
     }
     const btn = (t, fn, cls) => el('button', { class: 'btn ' + (cls || 'sm'), text: t, onclick: fn });
+    const resetBtn = (getL) => btn('↺ 위치 초기화', () => { GM.Layers.resetPos(getL()); ups.forEach((u) => u()); });
     const L = (role) => C().find(role) || {};
     const ST = () => C().charStars() || {};
 
@@ -51,7 +52,7 @@
         slider('가로 위치', () => R.x, (v) => { R.x = v; }, 0, S.stage.w),
         slider('세로 위치', () => R.y, (v) => { R.y = v; }, 0, S.stage.h),
         el('label', { class: 'frow' }, el('span', { class: 'flabel', text: '그림자' }), shadow),
-        btn('이름 왼쪽에 붙이기', () => GM.RoleIcon.snapToName(R)),
+        el('div', { class: 'btnrow' }, btn('이름 왼쪽에 붙이기', () => GM.RoleIcon.snapToName(R)), resetBtn(() => R)),
       ]);
     }
 
@@ -75,6 +76,7 @@
         slider('가로 위치', () => ln.x, (v) => { ln.x = v; }, 0, S.stage.w),
         slider('세로 위치', () => ln.y, (v) => { ln.y = v; }, 0, S.stage.h),
         slider('글자 크기', () => ln.font.size, (v) => { ln.font.size = v; }, 16, 200),
+        resetBtn(() => ln),
         btn('▶ 대사 장면 보기', () => { GM.Timeline.pause(); S.time = Math.max(0, ln.t0 - 0.3); GM.Timeline.play(); }),
         el('div', { class: 'hint', text: '대사는 별이 다 나온 뒤에 시작합니다. 폰트·색·형광펜 배경 등은 레이어 탭의 "캐릭터 대사"에서 바꿉니다. 타이핑 속도를 바꾸면 연출 길이도 맞춰집니다.' }),
       ].filter(Boolean));
@@ -118,10 +120,12 @@
         el('h4', { text: '캐릭터 스탠딩' }),
         el('div', { class: 'btnrow' },
           btn('스탠딩 일러 올리기 (투명 PNG)', () => pickFile('image/*', async (f) => { const a = L('charArt'); a.ref = 'asset:' + (await GM.Assets.addFile(f)); GM.emit('structure'); GM.emit('render'); })),
+          L('charArt').ref ? GM.Crop.button(() => L('charArt').ref, (r) => { L('charArt').ref = r; }) : null,
           L('charArt').ref ? btn('제거', () => { L('charArt').ref = null; GM.emit('structure'); GM.emit('render'); }) : null),
         slider('가로 위치', () => L('charArt').x, (v) => { L('charArt').x = v; }, 0, w),
         slider('세로 위치', () => L('charArt').y, (v) => { L('charArt').y = v; }, 0, h),
         slider('크기', () => L('charArt').scale, (v) => { L('charArt').scale = v; }, 0.1, 3, 0.01),
+        resetBtn(() => C().find('charArt')),
         el('label', { class: 'frow' }, el('span', { class: 'flabel', text: '좌우 반전' }),
           (() => { const c = el('input', { type: 'checkbox' }); c.checked = !!L('charArt').flip; c.addEventListener('change', () => { L('charArt').flip = c.checked; GM.emit('render'); }); return c; })()),
 
@@ -132,6 +136,7 @@
         slider('가로 위치', () => nm.x, (v) => { nm.x = v; }, 0, w),
         slider('세로 위치', () => nm.y, (v) => { nm.y = v; }, 0, h),
         slider('글자 크기', () => nm.font && nm.font.size, (v) => { nm.font.size = v; }, 20, 300),
+        resetBtn(() => C().find('charName')),
 
         ...lineSection(),
 
@@ -140,6 +145,7 @@
         slider('세로 위치', () => ST().y, (v) => { ST().y = v; }, 0, h),
         slider('별 크기', () => ST().size, (v) => { ST().size = v; }, 20, 300),
         slider('별 간격', () => ST().gap, (v) => { ST().gap = v; }, -60, 80),
+        resetBtn(() => C().charStars()),
         el('div', { class: 'hint', text: '캔버스에서 캐릭터, 이름, 별을 직접 드래그해도 됩니다. 폰트, 색, 외곽선, 그림자, 형광펜 배경 같은 세부 설정은 레이어 탭에서 "캐릭터 이름"을 선택해 바꿉니다.' }),
       ].filter(Boolean));
       ups.forEach((u) => u());

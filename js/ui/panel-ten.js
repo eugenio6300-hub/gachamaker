@@ -53,6 +53,7 @@
         : select(GM.IconPack.COLORS.map((c) => ({ v: c, l: c })), S.iconPack.starColors['star' + n], (v) => { S.iconPack.starColors['star' + n] = v; apply(); }, !pack),
       thumb(T().art[n], n),
       btn('일러', () => upload((r) => { T().art[n] = r; }), 'xs', n + '성 카드에 공통으로 쓸 일러'),
+      T().art[n] ? GM.Crop.button(() => T().art[n], (r) => { T().art[n] = r; apply(); }, '✂') : null,
       T().art[n] ? btn('✕', () => { delete T().art[n]; apply(); }) : null));
   }
 
@@ -63,6 +64,7 @@
       select(starItems(range()), s.stars, (v) => { s.stars = +v; apply(); }),
       thumb(s.art || T().art[s.stars], s.stars),
       btn('일러', () => upload((r) => { s.art = r; }), 'xs', '이 카드만의 일러'),
+      s.art ? GM.Crop.button(() => s.art, (r) => { s.art = r; apply(); }, '✂') : null,
       s.art ? btn('✕', () => { s.art = null; apply(); }, 'xs', '성급 기본 일러로 되돌리기') : null,
       btn('▲', () => move(i, -1)), btn('▼', () => move(i, 1))));
   }

@@ -22,6 +22,7 @@
 
   function create(name, blocks) {
     const t = { id: GM.uid('t'), name: name || '타이포 ' + (S.typos.length + 1), w: 1200, h: 400, blocks: blocks || [makeTextBlock({ name: '타이틀', text: '타이틀' })] };
+    t.blocks.forEach(GM.Layers.ensureHome); // 처음 위치 기억
     S.typos.push(t);
     ensureFonts(t);
     return t;

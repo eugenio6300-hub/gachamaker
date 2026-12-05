@@ -21,7 +21,8 @@
         F.num('크기 배율', { step: 0.05, min: 0.05, get: () => l.scale, set: (v) => { l.scale = v; } }),
         F.num('회전(°)', { get: () => l.rotation, set: (v) => { l.rotation = v; } }),
         F.num('투명도', { step: 0.05, min: 0, max: 1, get: () => l.opacity, set: (v) => { l.opacity = v; } }),
-        F.check('좌우 반전', { get: () => l.flip, set: (v) => { l.flip = v; } })),
+        F.check('좌우 반전', { get: () => l.flip, set: (v) => { l.flip = v; } }),
+        el('button', { class: 'btn sm', text: '↺ 위치 초기화', title: '처음 위치·크기·회전으로', onclick: () => { GM.Layers.resetPos(l); F.refresh(); } })),
       section('등장 모션', false,
         F.select('종류', { str: true, items: ANIMS, get: () => l.anim, set: (v) => { l.anim = v; } }),
         F.num('시작(초)', { step: 0.1, min: 0, get: () => l.t0, set: (v) => { l.t0 = v; delete l.autoT; } }), // 직접 바꾸면 연출 자동 타이밍 해제
@@ -120,7 +121,7 @@
         : l.type === 'char' ? GM.PanelChar.artSections(F, l) : l.type === 'card' ? GM.InspectorCard.sections(F, l)
         : l.type === 'stars' ? GM.InspectorCard.starSections(F, l)
         : l.type === 'button' ? GM.InspectorLobby.buttonSections(F, l) : [];
-      const secs = [...commonSecs(F, l), ...extra];
+      const secs = [...commonSecs(F, l), ...extra, GM.Crop.sectionFor(l)].filter(Boolean);
       secs.forEach((s) => host.append(s));
     }
     GM.on('select', rebuild); GM.on('structure', rebuild);

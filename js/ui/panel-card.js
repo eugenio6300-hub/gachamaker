@@ -56,7 +56,9 @@
       el('h4', { text: '빠른 편집' }),
       F.text('대사', roleText('대사', 'quote')),
       F.text('카드 이름', roleText('카드 이름', 'name')),
-      artBtn, starsBtn,
+      artBtn,
+      GM.Crop.button(() => (S.layers.find((l) => l.type === 'card' && !l.role) || {}).art, (r) => { S.layers.find((l) => l.type === 'card' && !l.role).art = r; }, '✂ 카드 일러 자르기'),
+      starsBtn,
       el('div', { class: 'hint', text: '글꼴, 크기, 위치, 외곽선 등은 "레이어" 탭에서 해당 레이어를 선택해 오른쪽에서 조정합니다. "시작(초)"을 직접 바꾸지 않은 레이어는 카드 공개 시점에 맞춰 자동으로 등장합니다.' }));
 
     GM.on('structure', F.refresh);

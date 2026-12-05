@@ -54,11 +54,14 @@
         fitSel.value = o[T.fit] || 'cover';
         fitSel.addEventListener('change', () => { o[T.fit] = fitSel.value; GM.emit('render'); });
         parts.push(
-          el('div', { class: 'btnrow' }, el('button', { class: 'btn sm', text: '이 화면에서 배경 이미지 빼기', onclick: () => { B().apply(target, null); refresh(); } })),
+          el('div', { class: 'btnrow' },
+            GM.Crop.button(() => o[T.ref], (r) => { S.bgLib.push(r.replace('asset:', '')); B().apply(target, r.replace('asset:', '')); }), // 자른 이미지도 내 배경 목록에
+            el('button', { class: 'btn sm', text: '이 화면에서 배경 이미지 빼기', onclick: () => { B().apply(target, null); refresh(); } })),
           el('label', { class: 'frow' }, el('span', { class: 'flabel', text: '맞춤' }), fitSel),
           slider('확대', () => o[T.scale] || 1, (v) => { o[T.scale] = v; }, 0.5, 3, 0.01),
           slider('가로 이동', () => o[T.x] || 0, (v) => { o[T.x] = v; }, -S.stage.w / 2, S.stage.w / 2),
           slider('세로 이동', () => o[T.y] || 0, (v) => { o[T.y] = v; }, -S.stage.h / 2, S.stage.h / 2),
+          el('button', { class: 'btn sm', text: '↺ 위치·확대 초기화', onclick: () => { o[T.scale] = 1; o[T.x] = 0; o[T.y] = 0; ups.forEach((u) => u()); GM.emit('render'); } }),
           slider('어둡게(%)', () => o.dim || 0, (v) => { o.dim = v; }, 0, 90),
           slider('흐리게', () => o.blur || 0, (v) => { o.blur = v; }, 0, 40),
           el('div', { class: 'hint', text: '어둡게/흐리게는 캐릭터나 글자가 배경에 묻힐 때 쓰면 좋습니다. 이미지가 없을 때는 각 화면의 배경 색이 보입니다.' }));

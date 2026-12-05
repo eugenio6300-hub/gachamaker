@@ -68,6 +68,16 @@
     return Object.assign(common('roleicon', '포지션 아이콘'), { pos: 'ranged', style: 'badge', color: '#e8453c', size: 110, shadow: true, anim: 'pop', dur: 0.4, autoT: 0.55 }, over || {});
   }
 
+  /* ===== 위치 초기화 =====
+     home = 처음 위치(위치/크기/회전/반전). 레이어·타이포 블록 공통 */
+  const POS = ['x', 'y', 'scale', 'rotation', 'flip'];
+  function ensureHome(l) { if (l && !l.home) l.home = Object.fromEntries(POS.map((k) => [k, l[k]])); }
+  function resetPos(l) {
+    if (!l || !l.home) return;
+    POS.forEach((k) => { if (l.home[k] !== undefined) l[k] = l.home[k]; });
+    GM.emit('props'); GM.emit('typo-props'); GM.emit('render');
+  }
+
   const get = (id) => S.layers.find((l) => l.id === id) || null;
   const selected = () => get(S.selectedId);
 
@@ -78,6 +88,7 @@
 
   function add(layer) {
     S.layers.push(layer);
+    ensureHome(layer);
     S.selectedId = layer.id;
     GM.emit('structure');
     GM.emit('select');
@@ -108,5 +119,5 @@
     add(c);
   }
 
-  GM.Layers = { makeText, makeImage, makeCard, makeStars, makeButton, makeTen, makeTypo, makeChar, makeRoleIcon, get, selected, select, add, remove, move, duplicate };
+  GM.Layers = { makeText, makeImage, makeCard, makeStars, makeButton, makeTen, makeTypo, makeChar, makeRoleIcon, ensureHome, resetPos, get, selected, select, add, remove, move, duplicate };
 })();

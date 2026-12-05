@@ -21,7 +21,7 @@
       set: (v) => {
         const [w, h] = v.split('x').map(Number);
         const kx = w / S.stage.w, ky = h / S.stage.h;
-        S.layers.forEach((l) => { l.x = Math.round(l.x * kx); l.y = Math.round(l.y * ky); }); // 위치를 비율대로 이동
+        S.layers.forEach((l) => { l.x = Math.round(l.x * kx); l.y = Math.round(l.y * ky); if (l.home) { l.home.x = Math.round(l.home.x * kx); l.home.y = Math.round(l.home.y * ky); } }); // 위치를 비율대로 이동
         S.stage.w = w; S.stage.h = h;
         GM.emit('stage'); GM.emit('structure');
       },
