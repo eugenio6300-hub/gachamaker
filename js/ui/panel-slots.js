@@ -21,6 +21,7 @@
     function packPicker(slot) {
       if (/^star[3-6]$/.test(slot.key)) {
         if (P.starStyle === 'builtin') return null;
+        if (GM.IconPack.isCustom(P.starStyle)) return customPicker(slot.key);
         return sel(GM.IconPack.COLORS.map((c) => ({ v: c, l: c })), P.starColors[slot.key], (v) => { P.starColors[slot.key] = v; changed(); });
       }
       if (slot.group === 'cur') {
@@ -28,6 +29,15 @@
         return sel(opts, P.cur[slot.key] || 'builtin', (v) => { P.cur[slot.key] = v; changed(); });
       }
       return null;
+    }
+
+    /* 심플 별: 단색/그라데이션 + 색 1·2 */
+    function customPicker(key) {
+      const cc = P.custom[key];
+      const col = (k) => { const i = el('input', { type: 'color', value: cc[k], class: 'slotcol' }); i.addEventListener('input', () => { cc[k] = i.value; GM.emit('render'); }); i.addEventListener('change', changed); return i; };
+      return el('div', { class: 'slotcustom' },
+        sel([{ v: 'solid', l: '단색' }, { v: 'gradient', l: '그라데이션' }], cc.mode, (v) => { cc.mode = v; changed(); }),
+        el('div', { class: 'srow' }, col('c1'), cc.mode === 'gradient' ? col('c2') : null));
     }
 
     function tile(slot) {
@@ -46,7 +56,9 @@
 
     function refresh() {
       root.replaceChildren();
-      const styleOpts = D.stars.map((s) => ({ v: s.key, l: s.key.slice(0, 2) + ' ' + s.name })).concat([{ v: 'builtin', l: '기본(단순 별)' }]);
+      const styleOpts = D.stars.map((s) => ({ v: s.key, l: s.key.slice(0, 2) + ' ' + s.name }))
+        .concat(GM.IconPack.CUSTOM.map((c) => ({ v: c.key, l: c.name + ' (색 직접 지정)' })))
+        .concat([{ v: 'builtin', l: '기본(단순 별)' }]);
       root.append(
         el('h4', { text: '성급 아이콘' }),
         el('label', { class: 'frow' }, el('span', { class: 'flabel', text: '별 스타일' }),

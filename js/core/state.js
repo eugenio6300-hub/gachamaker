@@ -24,17 +24,23 @@
     iconPack: {
       starStyle: '01_classic',
       starColors: { star3: '파랑', star4: '보라', star5: '금색', star6: '분홍' },
+      // 심플 별(오각/사각)용 직접 지정 색: mode 'solid' 단색 / 'gradient' 위→아래
+      custom: { star3: { mode: 'solid', c1: '#7cc4f4', c2: '#3a74b0' }, star4: { mode: 'solid', c1: '#b06cf2', c2: '#6a2cc4' },
+        star5: { mode: 'solid', c1: '#ffc53a', c2: '#f08a00' }, star6: { mode: 'solid', c1: '#ff6f9a', c2: '#d01f55' } },
       cur: { cur1: '01_diamond', cur2: '02_crystal_cluster', cur3: '04_ticket', cur4: '03_gold_coin', cur5: '05_mana_orb' },
     },
     localFonts: [],   // {id, family, name}
-    typos: [],        // 타이포그래피 편집기에서 만든 타이포들 (js/typo/typo-store.js)
+    typos: [],
+    bgLib: [],
+    theme: null,      // 마지막으로 적용한 전체 테마 프리셋 (js/gacha/themes.js)        // 내 배경 목록 (에셋 id, js/core/bgimage.js)        // 타이포그래피 편집기에서 만든 타이포들 (js/typo/typo-store.js)
     duration: 3,
     // stars: 별 개수(3~6) / lobby: 대기 화면(켜기, 버튼 누르기 전 대기 시간(초)) / quote: 대사 화면(켜기, 유지 시간, 배경색)
     // mode: 'single' 단발 / 'ten' 10연
     // ten: 최저/최고 성급, 카드 등장 간격(초), 성급별 기본 일러(art[성급]), 10장(나오는 순서대로 성급/일러)
     // solo: 최고 성급 카드 단독 공개, soloDur: 한 장당 공개 시간(초) / 카드별 name: 단독 공개 때 이름
     // fxColor: 연출 색 ('auto' 성급 따라감 / 파랑·보라·금색·분홍 / 'custom' 직접 지정 fxCustom)
-    gacha: { mode: 'single', fxColor: 'auto', fxCustom: { c1: '#ffffff', c2: '#7cc4f4' },
+    // game: 'card' 카드형(가로 카드 일러) / 'char' 캐릭터형(투명 스탠딩 일러), charTheme: 캐릭터 모드 테마
+    gacha: { game: 'card', charTheme: 'white', mode: 'single', fxColor: 'auto', fxCustom: { c1: '#ffffff', c2: '#7cc4f4' },
       ten: { min: 3, max: 5, per: 0.18, art: {}, solo: true, soloDur: 2.8,
         slots: [3, 4, 3, 3, 4, 3, 3, 4, 3, 5].map((n) => ({ id: GM.uid('r'), stars: n, art: null, name: '' })) },
       fx: 'flash', stars: 5, lobby: { on: true, hold: 1.5 }, quote: { on: true, hold: 1.8, bg: '#ffffff' } },

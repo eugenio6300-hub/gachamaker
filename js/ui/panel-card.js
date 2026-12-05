@@ -34,6 +34,7 @@
 
     root.append(
       el('h4', { text: '가챠 연출 (5종 · 최고 성급 연출)' }),
+      F.select('게임 방식', { str: true, items: [{ v: 'card', l: '카드형 (가로 카드 일러)' }, { v: 'char', l: '캐릭터형 (스탠딩 일러, 캐릭터 탭)' }], get: () => S.gacha.game, set: (v) => GM.PanelChar.setGame(v) }),
       F.select('뽑기 방식', { str: true, items: [{ v: 'single', l: '단발 (1장)' }, { v: 'ten', l: '10연 (10장, 10연 탭에서 설정)' }], get: () => S.gacha.mode, set: (v) => GM.PanelTen.setMode(v) }),
       F.select('연출 종류', { str: true, items: GM.Reveal.list(), get: () => S.gacha.fx, set: (v) => { S.gacha.fx = v; applySync(); } }),
       F.select('연출 색', { str: true, items: [{ v: 'auto', l: '자동 (성급 색 따라감)' }].concat(GM.IconPack.COLORS.map((c) => ({ v: c, l: c }))).concat([{ v: 'custom', l: '직접 지정' }]),

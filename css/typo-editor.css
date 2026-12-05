@@ -13,7 +13,7 @@
 #ted-canvas { touch-action: none; cursor: move; }
 body.ted-open { overflow: hidden; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 500px) and (max-width: 1000px) {
   .ted { overflow-y: auto; }
   .ted-head { flex-wrap: wrap; position: sticky; top: 0; z-index: 2; }
   .ted-head h2 { width: 100%; font-size: 14px; }

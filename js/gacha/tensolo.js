@@ -50,7 +50,7 @@
   }
 
   function drawStars(ctx, s, u) {
-    const L = S.layers.find((l) => l.type === 'stars') || { x: S.stage.w * 0.73, y: S.stage.h * 0.81, size: 130, gap: 12, per: 0.2, scale: 1 };
+    const L = S.layers.find((l) => l.type === 'stars' && l.game !== 'char') || { x: S.stage.w * 0.73, y: S.stage.h * 0.81, size: 130, gap: 12, per: 0.2, scale: 1 };
     const img = GM.Assets.getImage('slot:star' + s.stars);
     if (!img) return;
     const n = s.stars, total = n * L.size + (n - 1) * L.gap;

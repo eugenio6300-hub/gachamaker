@@ -28,6 +28,7 @@
   /* 뽑기 방식 변경 (카드 모드 탭에서도 씀) */
   function setMode(v) {
     S.gacha.mode = v;
+    if (v === 'ten') S.gacha.game = 'card'; // 10연은 카드형만
     const btns = S.layers.filter((l) => l.type === 'button');
     const want = btns.find((b) => (v === 'ten' ? /10/ : /^1회|^1 /).test(b.text)); // 맞는 뽑기 버튼을 누르는 버튼으로
     if (want) btns.forEach((b) => { b.press = b === want; });
@@ -46,7 +47,10 @@
     return range().map((n) => el('div', { class: 'trow' },
       el('img', { class: 'ticon', src: GM.Assets.getUrl('slot:star' + n) }),
       el('span', { class: 'tlab', text: n + '성' }),
-      select(GM.IconPack.COLORS.map((c) => ({ v: c, l: c })), S.iconPack.starColors['star' + n], (v) => { S.iconPack.starColors['star' + n] = v; apply(); }, !pack),
+      GM.IconPack.isCustom(S.iconPack.starStyle)
+        ? (() => { const cc = S.iconPack.custom['star' + n], i = el('input', { type: 'color', value: cc.c1, class: 'tcol', title: '심플 별 색 (그라데이션은 아이콘 탭에서)' });
+          i.addEventListener('input', () => { cc.c1 = i.value; GM.emit('render'); }); i.addEventListener('change', apply); return i; })()
+        : select(GM.IconPack.COLORS.map((c) => ({ v: c, l: c })), S.iconPack.starColors['star' + n], (v) => { S.iconPack.starColors['star' + n] = v; apply(); }, !pack),
       thumb(T().art[n], n),
       btn('일러', () => upload((r) => { T().art[n] = r; }), 'xs', n + '성 카드에 공통으로 쓸 일러'),
       T().art[n] ? btn('✕', () => { delete T().art[n]; apply(); }) : null));
@@ -113,7 +117,7 @@
         el('label', { class: 'frow' }, el('span', { class: 'flabel', text: '카드 등장 간격(초)' }), per),
         el('h4', { text: '단독 공개' }),
         ...soloRows(),
-        el('div', { class: 'hint', text: '카드 일러는 "이 카드 일러 > 성급 기본 일러" 순으로 쓰입니다. 전환 연출의 색은 결과 중 가장 높은 성급의 색을 따라갑니다. 격자 위치/크기는 레이어 탭의 "10연 결과" 레이어로 조정합니다. 10연 결과 화면의 배경은 스테이지 탭의 배경(색/이미지)을 씁니다.' }),
+        el('div', { class: 'hint', text: '카드 일러는 "이 카드 일러 > 성급 기본 일러" 순으로 쓰입니다. 전환 연출의 색은 결과 중 가장 높은 성급의 색을 따라갑니다. 격자 위치/크기는 레이어 탭의 "10연 결과" 레이어로 조정합니다. 10연 결과 화면의 배경은 화면 탭의 배경(색/이미지)을 씁니다.' }),
       ].filter(Boolean));
     }
 

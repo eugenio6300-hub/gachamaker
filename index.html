@@ -8,14 +8,17 @@
   <link rel="stylesheet" href="css/panels.css">
   <link rel="stylesheet" href="css/mobile.css">
   <link rel="stylesheet" href="css/typo-editor.css">
+  <link rel="stylesheet" href="css/modal.css">
 </head>
 <body>
   <header id="top">
-    <h1>가챠메이커 <small>v0.12 모바일 속성 토글</small></h1>
+    <h1>가챠메이커 <small>v1.2</small></h1>
     <div class="spacer"></div>
+    <button id="btn-help" class="btn">❓ 사용법</button>
+    <button id="btn-ooc" class="btn">📋 OOC</button>
     <button id="btn-typo" class="btn">✏️ 타이포 편집기</button>
     <button id="btn-png" class="btn primary">PNG 내보내기</button>
-    <button class="btn" disabled title="7단계에서 추가 예정">GIF 내보내기 (예정)</button>
+    <button id="btn-gif" class="btn primary">🎞 GIF 내보내기</button>
     <button id="btn-reset" class="btn">초기화</button>
   </header>
 
@@ -39,6 +42,7 @@
   <script src="js/core/assets.js"></script>
   <script src="js/core/layers.js"></script>
   <script src="js/core/timeline.js"></script>
+  <script src="js/core/bgimage.js"></script>
   <script src="js/core/renderer.js"></script>
   <script src="js/core/stage.js"></script>
   <script src="js/core/store.js"></script>
@@ -46,6 +50,7 @@
   <script src="js/assets/icons.js"></script>
   <script src="js/assets/iconpack-data.js"></script>
   <script src="js/assets/iconpack.js"></script>
+  <script src="js/assets/role-icons-data.js"></script>
   <script src="js/typo/font-list.js"></script>
   <script src="js/typo/fonts.js"></script>
   <script src="js/typo/typo.js"></script>
@@ -57,6 +62,9 @@
   <script src="js/gacha/button.js"></script>
   <script src="js/gacha/tengrid.js"></script>
   <script src="js/gacha/tensolo.js"></script>
+  <script src="js/gacha/char.js"></script>
+  <script src="js/gacha/roleicon.js"></script>
+  <script src="js/gacha/themes.js"></script>
   <script src="js/gacha/reveal.js"></script>
   <!-- 가챠 연출 5종 (순서 = 선택 목록 순서) -->
   <script src="js/gacha/fx/flash.js"></script>
@@ -66,15 +74,19 @@
   <script src="js/gacha/fx/iris.js"></script>
   <!-- export -->
   <script src="js/export/png.js"></script>
+  <script src="js/export/gif-encoder.js"></script>
   <!-- ui -->
   <script src="js/ui/dom.js"></script>
   <script src="js/ui/panel-card.js"></script>
   <script src="js/ui/inspector-card.js"></script>
   <script src="js/ui/panel-lobby.js"></script>
   <script src="js/ui/panel-ten.js"></script>
+  <script src="js/ui/panel-char.js"></script>
   <script src="js/ui/inspector-lobby.js"></script>
   <script src="js/ui/panel-layers.js"></script>
   <script src="js/ui/panel-slots.js"></script>
+  <script src="js/ui/panel-bg.js"></script>
+  <script src="js/ui/panel-theme.js"></script>
   <script src="js/ui/panel-stage.js"></script>
   <script src="js/ui/inspector.js"></script>
   <script src="js/ui/timeline-bar.js"></script>
@@ -82,6 +94,13 @@
   <script src="js/typo/typo-canvas.js"></script>
   <script src="js/typo/typo-editor.js"></script>
   <script src="js/typo/typo-inspector.js"></script>
+  <!-- 팝업: 사용법 / OOC 복사 -->
+  <script src="js/ui/modal.js"></script>
+  <script src="js/ui/help-data.js"></script>
+  <script src="js/ui/help.js"></script>
+  <script src="js/ui/ooc-data.js"></script>
+  <script src="js/ui/ooc.js"></script>
+  <script src="js/export/gif.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

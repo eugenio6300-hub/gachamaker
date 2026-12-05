@@ -25,7 +25,8 @@
     const cut = fxAt + current().dur;                     // 카드 공개
     const starsAt = cut + 0.9;
     const gridAt = ten ? cut + GM.TenSolo.cards().length * S.gacha.ten.soloDur : cut; // 10연: 단독 공개 뒤 격자 시작
-    const end = ten ? gridAt + GM.Ten.showTime() : starsAt + 0.2 * (n - 1) + 0.4 + 1.6;
+    let end = ten ? gridAt + GM.Ten.showTime() : starsAt + 0.2 * (n - 1) + 0.4 + 1.6;
+    if (!ten && S.gacha.game === 'char') end = Math.max(end, cut + GM.Char.lineEnd() + 1.4); // 캐릭터 대사가 다 나온 뒤 1.4초
     return { n, pressAt, lobbyEnd, quoteAt, fxAt, cut, cardAt: cut, gridAt, starsAt, end };
   }
 
@@ -35,8 +36,12 @@
      phase 'lobby': 대기 화면이 끝날 때 사라짐 (대기 화면을 끄면 숨김) */
   function sync(setDuration) {
     GM.Ten.ensureLayer();
-    S.layers.forEach((l) => { // 단발 전용 레이어 표시 (이전 버전 저장본 대응)
+    GM.Char.ensureLayers();
+    GM.RoleIcon.ensureLayer();
+    GM.Char.ensureLine();
+    S.layers.forEach((l) => { // 단발 전용 / 카드형 전용 레이어 표시 (이전 버전 저장본 대응)
       if ((l.type === 'card' && l.role !== 'lobbyBg') || l.type === 'stars' || l.role === 'name') l.mode = 'single';
+      if (!l.game && ((l.type === 'card' && !l.role) || l.role === 'name' || l.type === 'stars')) l.game = 'card';
     });
     const T = timing(), base = { lobby: 0, quote: T.quoteAt, card: S.gacha.mode === 'ten' ? T.gridAt : T.cardAt };
     S.layers.forEach((l) => {
@@ -59,7 +64,11 @@
   function drawBack(ctx, t) {
     const T = timing(), q = S.gacha.quote;
     const fx = current();
-    if (!fx.dark && q.on && t < T.fxAt + 0.2) { ctx.fillStyle = q.bg; ctx.fillRect(0, 0, S.stage.w, S.stage.h); } // 대사 화면 배경
+    if (!fx.dark && q.on && t < T.fxAt + 0.2) { // 대사 화면 배경 (색 + 이미지)
+      ctx.fillStyle = q.bg; ctx.fillRect(0, 0, S.stage.w, S.stage.h);
+      const qi = GM.Assets.getImage(q.img);
+      if (qi) GM.BgImage.draw(ctx, qi, 0, 0, S.stage.w, S.stage.h, GM.BgImage.opts('quote', q));
+    }
     const until = S.gacha.mode === 'ten' ? T.cut : T.cut + 1; // 10연은 공개 순간부터 스테이지 배경 위에 결과가 깔림
     if (t >= (fx.dark ? T.quoteAt : T.fxAt) && t < until) fx.back(ctx, t, T, color(T));
   }

@@ -13,6 +13,7 @@
   }
 
   function resizeCanvas() {
+    document.body.classList.toggle('portrait', S.stage.h > S.stage.w); // 모바일: 세로형 화면이면 캔버스 칸을 더 높게
     canvas.width = S.stage.w; canvas.height = S.stage.h;
     fit(); requestRender();
   }
@@ -58,7 +59,7 @@
 
     document.addEventListener('keydown', (e) => {
       const tag = (document.activeElement && document.activeElement.tagName) || '';
-      if (/INPUT|TEXTAREA|SELECT/.test(tag) || S.tryMode || GM.TypoEditor.isOpen()) return;
+      if (/INPUT|TEXTAREA|SELECT/.test(tag) || S.tryMode || GM.TypoEditor.isOpen() || GM.Modal.isOpen()) return;
       const l = GM.Layers.selected();
       if (!l) return;
       const step = e.shiftKey ? 10 : 1;

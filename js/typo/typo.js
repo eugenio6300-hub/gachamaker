@@ -49,6 +49,7 @@
   }
 
   function drawLines(ctx, L, l, kind) {
+    if (l._reveal != null) return drawTyped(ctx, L, l, kind);
     L.lines.forEach((ln, i) => {
       const y = -L.bh / 2 + (i + 0.5) * L.lh;
       const fn = kind === 'fill' ? 'fillText' : 'strokeText';
@@ -57,6 +58,24 @@
       let x = -L.widths[i] / 2;
       for (const ch of ln) { ctx[fn](ch, x, y); x += ctx.measureText(ch).width + l.font.letter; }
     });
+  }
+
+  /* 타이핑 연출: 전체 문장 위치는 그대로 두고 앞에서부터 l._reveal 글자만 그림. l._cursor면 끝에 '_' */
+  function drawTyped(ctx, L, l, kind) {
+    const fn = kind === 'fill' ? 'fillText' : 'strokeText';
+    let left = l._reveal, cx = null, cy = 0;
+    ctx.textAlign = 'left';
+    L.lines.forEach((ln, i) => {
+      const y = -L.bh / 2 + (i + 0.5) * L.lh;
+      let x = -L.widths[i] / 2;
+      if (left <= 0 && cx === null) { cx = x; cy = y; }
+      for (const ch of ln) {
+        if (left <= 0) break;
+        ctx[fn](ch, x, y); x += ctx.measureText(ch).width + (l.font.letter || 0); left--;
+        cx = x; cy = y;
+      }
+    });
+    if (l._cursor && cx !== null) ctx[fn]('_', cx + 2, cy);
   }
 
   function measure(ctx, l) { const L = layout(ctx, l); return { w: L.w, h: L.h }; }

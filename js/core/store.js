@@ -42,7 +42,7 @@
   }
 
   function snapshot() {
-    return JSON.stringify({ stage: S.stage, bg: S.bg, layers: S.layers, slots: S.slots, iconPack: S.iconPack, typos: S.typos, localFonts: S.localFonts, duration: S.duration, gacha: S.gacha });
+    return JSON.stringify({ stage: S.stage, bg: S.bg, layers: S.layers, slots: S.slots, iconPack: S.iconPack, typos: S.typos, bgLib: S.bgLib, theme: S.theme, localFonts: S.localFonts, duration: S.duration, gacha: S.gacha });
   }
 
   function save() {
@@ -62,7 +62,7 @@
         const base = GM.defaultState();
         Object.assign(S, base, d);
         const ip = d.iconPack || {};
-        S.iconPack = { starStyle: ip.starStyle || base.iconPack.starStyle, starColors: Object.assign(base.iconPack.starColors, ip.starColors), cur: Object.assign(base.iconPack.cur, ip.cur) };
+        S.iconPack = { starStyle: ip.starStyle || base.iconPack.starStyle, starColors: Object.assign(base.iconPack.starColors, ip.starColors), cur: Object.assign(base.iconPack.cur, ip.cur), custom: Object.assign(base.iconPack.custom, ip.custom) };
         const dg = d.gacha || {};
         const ten = Object.assign({}, base.gacha.ten, dg.ten);
         ten.slots.forEach((s) => { if (s.name === undefined) s.name = ''; });

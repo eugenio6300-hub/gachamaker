@@ -5,15 +5,15 @@
 
   function drawArt(ctx, l, x, y, W, H) {
     const art = GM.Assets.getImage(l.art);
-    if (art) {
-      const k = Math.max(W / art.naturalWidth, H / art.naturalHeight) * l.artScale;
-      const iw = art.naturalWidth * k, ih = art.naturalHeight * k;
-      ctx.drawImage(art, x + W / 2 - iw / 2 + l.artX, y + H / 2 - ih / 2 + l.artY, iw, ih);
+    if (art) { // 맞춤/확대/이동/어둡게/흐리게 (js/core/bgimage.js)
+      GM.BgImage.draw(ctx, art, x, y, W, H, { fit: l.bfit || 'cover', scale: l.artScale, ox: l.artX, oy: l.artY, dim: l.dim, blur: l.blur });
       return;
     }
+    const f = l.bgFill || { c1: '#2c6fd6', c2: '#0c2a6b' }; // 캐릭터 모드 배경은 테마 색
     const g = ctx.createLinearGradient(x, y, x + W, y + H);
-    g.addColorStop(0, '#2c6fd6'); g.addColorStop(1, '#0c2a6b');
+    g.addColorStop(0, f.c1); g.addColorStop(1, f.c2);
     ctx.fillStyle = g; ctx.fillRect(x, y, W, H);
+    if (l.placeholder === '') return;
     ctx.fillStyle = 'rgba(255,255,255,0.6)';
     ctx.font = `500 52px "${GM.FontList.defaults.body}", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(l.placeholder || '가로형 카드 일러스트를 올려주세요', 0, -20);

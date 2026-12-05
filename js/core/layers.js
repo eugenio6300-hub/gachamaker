@@ -59,6 +59,15 @@
     return Object.assign(common('typo', t ? t.name : '타이포'), { typoId, anim: 'pop' }, over || {});
   }
 
+  function makeChar(over) {
+    return Object.assign(common('char', '캐릭터 스탠딩'), { ref: null, role: 'charArt', entrance: 'slideR', anim: 'slideIn', dur: 0.6, autoT: 0.15 }, over || {});
+  }
+
+  /* 포지션 아이콘: pos = ranged/melee/tank/healer/support/none, style = glyph(아이콘형)/badge(배지형) */
+  function makeRoleIcon(over) {
+    return Object.assign(common('roleicon', '포지션 아이콘'), { pos: 'ranged', style: 'badge', color: '#e8453c', size: 110, shadow: true, anim: 'pop', dur: 0.4, autoT: 0.55 }, over || {});
+  }
+
   const get = (id) => S.layers.find((l) => l.id === id) || null;
   const selected = () => get(S.selectedId);
 
@@ -99,5 +108,5 @@
     add(c);
   }
 
-  GM.Layers = { makeText, makeImage, makeCard, makeStars, makeButton, makeTen, makeTypo, get, selected, select, add, remove, move, duplicate };
+  GM.Layers = { makeText, makeImage, makeCard, makeStars, makeButton, makeTen, makeTypo, makeChar, makeRoleIcon, get, selected, select, add, remove, move, duplicate };
 })();

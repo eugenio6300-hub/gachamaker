@@ -10,7 +10,7 @@
     const lb = S.gacha.lobby;
 
     const bannerBtn = el('button', { class: 'btn sm', text: '배너 일러스트 올리기', onclick: () => pickFile('image/*', async (f) => {
-      const id = await GM.Assets.addFile(f);
+      const id = await GM.BgImage.addToLibrary(f); // 내 배경 목록에도 들어감
       let bg = S.layers.find((l) => l.role === 'lobbyBg');
       if (!bg) {
         bg = GM.Layers.makeCard({ name: '배너 일러스트', role: 'lobbyBg', phase: 'lobby', anim: 'none', shine: false });
