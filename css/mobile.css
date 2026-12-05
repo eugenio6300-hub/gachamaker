@@ -1,0 +1,41 @@
+/* 모바일 배치 (폭 760px 이하). PC 화면에는 영향 없음
+   위: 캔버스 + 재생 바 (스크롤해도 위에 고정) / 아래: 탭과 패널. 오른쪽 속성창은 "속성" 탭으로 */
+.tab[data-id=props] { display: none; }
+
+@media (max-width: 760px) {
+  body { overflow: auto; height: auto; min-height: 100%; }
+  #app { display: flex; flex-direction: column; min-height: 0; }
+
+  /* 상단 바 */
+  #top { padding: 6px 10px; gap: 6px; position: relative; z-index: 6; }
+  #top h1 { font-size: 15px; }
+  #top small, #top .btn[disabled] { display: none; }
+  #top .btn { padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+
+  /* 캔버스 + 재생 바: 위에 고정 */
+  #center { order: 1; position: sticky; top: 0; z-index: 5; background: var(--bg); box-shadow: 0 4px 12px rgba(0, 0, 0, .4); }
+  #stagewrap { flex: none; height: min(calc(100vw * 9 / 16 + 12px), 55vh); }
+  #timeline { padding: 6px 10px; gap: 8px; }
+  .tlabel { min-width: 0; font-size: 12px; }
+
+  /* 탭 + 패널 */
+  #left { order: 2; border: 0; overflow: visible; }
+  #right { order: 3; border: 0; overflow: visible; display: none; }
+  body.props-on #right { display: block; }
+  body.props-on #tabbody { display: none; }
+  #tabs { overflow-x: auto; position: static; scrollbar-width: none; }
+  #tabs::-webkit-scrollbar { display: none; }
+  .tab, .tab[data-id=props] { display: block; flex: none; padding: 12px 14px; font-size: 14px; white-space: nowrap; }
+
+  /* 손가락으로 누르기 쉽게 + 아이폰에서 입력칸 누를 때 화면 확대 방지(16px) */
+  input, select, textarea { font-size: 16px; min-height: 36px; }
+  input[type=checkbox] { width: 22px; height: 22px; min-height: 0; }
+  input[type=color] { height: 36px; }
+  .btn.sm, .btn.xs { padding: 7px 10px; font-size: 13px; }
+  .frow { grid-template-columns: 104px 1fr; }
+  .flabel { font-size: 13px; }
+  .trow { flex-wrap: wrap; row-gap: 4px; }
+  .trow select { min-height: 32px; font-size: 14px; }
+  .slotgrid { grid-template-columns: repeat(2, 1fr); }
+  .hint { font-size: 12.5px; }
+}

@@ -1,0 +1,1 @@
+이 폴더에 폰트 파일(.woff2, .ttf 등)을 넣고 js/typo/font-list.js 에 file: 'fonts/파일이름' 으로 적으면 됩니다.
