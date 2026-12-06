@@ -50,10 +50,6 @@
     }, over || {});
   }
 
-  function makeTen(over) {
-    return Object.assign(common('tengrid', '10연 결과'), { anim: 'none', autoT: 0, mode: 'ten' }, over || {});
-  }
-
   function makeTypo(typoId, over) {
     const t = GM.TypoStore.get(typoId);
     return Object.assign(common('typo', t ? t.name : '타이포'), { typoId, anim: 'pop' }, over || {});
@@ -119,5 +115,5 @@
     add(c);
   }
 
-  GM.Layers = { makeText, makeImage, makeCard, makeStars, makeButton, makeTen, makeTypo, makeChar, makeRoleIcon, ensureHome, resetPos, get, selected, select, add, remove, move, duplicate };
+  GM.Layers = { makeText, makeImage, makeCard, makeStars, makeButton, makeTypo, makeChar, makeRoleIcon, ensureHome, resetPos, get, selected, select, add, remove, move, duplicate };
 })();

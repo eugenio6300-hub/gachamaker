@@ -74,8 +74,6 @@
       bounds.set(l.id, GM.StarRow.draw(ctx, l, t));
     } else if (l.type === 'button') {
       bounds.set(l.id, GM.Button.draw(ctx, l, t));
-    } else if (l.type === 'tengrid') {
-      bounds.set(l.id, GM.Ten.draw(ctx, l, t));
     } else if (l.type === 'roleicon') {
       bounds.set(l.id, GM.RoleIcon.draw(ctx, l));
     } else if (l.type === 'char') {
@@ -98,7 +96,6 @@
     else if (l.type === 'card') bounds.set(l.id, { w: S.stage.w, h: S.stage.h });
     else if (l.type === 'stars') bounds.set(l.id, GM.StarRow.measure(l));
     else if (l.type === 'button') bounds.set(l.id, { w: l.w, h: l.h });
-    else if (l.type === 'tengrid') bounds.set(l.id, GM.Ten.measure());
     else if (l.type === 'char') bounds.set(l.id, GM.Char.measure(l));
     else if (l.type === 'roleicon') bounds.set(l.id, { w: l.size, h: l.size });
     else if (l.type === 'typo') { const ty = GM.TypoStore.get(l.typoId); bounds.set(l.id, ty ? { w: ty.w, h: ty.h } : { w: 300, h: 120 }); }
@@ -129,7 +126,6 @@
     drawBg(ctx);
     GM.Reveal.drawBack(ctx, t);
     S.layers.forEach((l) => drawLayer(ctx, l, t));
-    GM.TenSolo.draw(ctx, t);
     GM.Reveal.drawFront(ctx, t);
     if (opts && opts.guides) { if (S.tryMode) GM.Button.drawTryHint(ctx); else drawGuides(ctx); }
   }

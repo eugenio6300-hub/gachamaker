@@ -114,7 +114,7 @@
       const l = GM.Layers.selected();
       if (!l) { F = null; host.append(el('div', { class: 'hint pad', text: '레이어를 선택하면 속성이 여기에 표시됩니다.' })); return; }
       F = Fields();
-      const typeName = { text: '텍스트', typo: '타이포', char: '캐릭터 스탠딩', roleicon: '포지션 아이콘', card: '카드', stars: '별 줄', button: '뽑기 버튼', tengrid: '10연 결과', image: '이미지' }[l.type];
+      const typeName = { text: '텍스트', typo: '타이포', char: '캐릭터 스탠딩', roleicon: '포지션 아이콘', card: '카드', stars: '별 줄', button: '뽑기 버튼', image: '이미지' }[l.type];
       host.append(el('h3', { class: 'insp-title', text: typeName + ' · ' + l.name }));
       const extra = l.type === 'text' ? [...textSecs(F, l), l.role ? null : GM.TypoEditor.convertSection(l)].filter(Boolean) // 대사/카드 이름은 연출 기능이 있어 변환 안 함
         : l.type === 'typo' ? GM.TypoEditor.layerSections(F, l)

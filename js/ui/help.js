@@ -2,7 +2,7 @@
 (function () {
   const GM = window.GM;
   const { el } = GM.UI;
-  const SEEN = 'gachamaker.helpSeen';
+  const SEEN = 'gachamaker-char.helpSeen';
 
   function para(line) {
     return line.startsWith('- ') ? el('li', { text: line.slice(2) }) : el('p', { text: line });

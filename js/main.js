@@ -8,9 +8,8 @@
   GM.Stage.init($('stage'), $('stagewrap'));
 
   const tabs = [
-    { id: 'card', label: '연출', panel: GM.PanelCard.build() },
-    { id: 'ten', label: '10연', panel: GM.PanelTen.build() },
     { id: 'char', label: '캐릭터', panel: GM.PanelChar.build() },
+    { id: 'card', label: '연출', panel: GM.PanelCard.build() },
     { id: 'layers', label: '레이어', panel: GM.PanelLayers.build() },
     { id: 'slots', label: '아이콘', panel: GM.PanelSlots.build() },
     { id: 'stage', label: '화면', panel: GM.PanelStage.build() },
@@ -25,10 +24,10 @@
     const b = GM.UI.el('button', { class: 'tab', text: t.label, 'data-id': t.id, onclick: () => show(t.id) });
     nav.append(b);
   });
-  show('card');
+  show('char');
 
   /* 모바일: 캔버스에서 레이어를 누르면 레이어 탭으로 가서 그 레이어의 속성을 펼침 */
-  let current = 'card';
+  let current = 'char';
   const showRaw = show;
   show = (id) => { current = id; showRaw(id); };
   GM.on('canvas-select', () => {
@@ -44,7 +43,6 @@
   $('btn-png').addEventListener('click', () => GM.Export.png());
   $('btn-help').addEventListener('click', () => GM.Help.open());
   $('btn-gif').addEventListener('click', () => GM.Gif.open());
-  $('btn-ooc').addEventListener('click', () => GM.OOC.open());
   $('btn-typo').addEventListener('click', () => GM.TypoEditor.open(GM.Layers.selected() && GM.Layers.selected().typoId));
   $('btn-reset').addEventListener('click', () => { if (confirm('저장된 프로젝트 설정을 초기화할까요? (업로드한 이미지/폰트 파일은 유지됩니다)')) GM.Store.reset(); });
 

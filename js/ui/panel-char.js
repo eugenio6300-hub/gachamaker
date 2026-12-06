@@ -88,8 +88,6 @@
     function refresh() {
       ups = [];
       const { w, h } = S.stage, nm = L('charName'), bg = L('charBg');
-      const gameSel = el('select', {}, [el('option', { value: 'card', text: '카드형 (가로 카드 일러)' }), el('option', { value: 'char', text: '캐릭터형 (스탠딩 일러)' })]);
-      gameSel.value = S.gacha.game; gameSel.addEventListener('change', () => setGame(gameSel.value));
       const starSel = el('select', {}, [3, 4, 5, 6].map((n) => el('option', { value: n, text: n + '성 (★' + n + ')' })));
       starSel.value = S.gacha.stars; starSel.addEventListener('change', () => { S.gacha.stars = +starSel.value; GM.Reveal.sync(true); GM.emit('structure'); GM.emit('time'); });
       const nameIn = el('input', { type: 'text', value: nm.text || '' });
@@ -97,8 +95,6 @@
       const color = (k) => { const i = el('input', { type: 'color', value: bg.bgFill ? bg.bgFill[k] : '#ffffff' }); i.addEventListener('input', () => { bg.bgFill = Object.assign({}, bg.bgFill, { [k]: i.value }); S.gacha.charTheme = 'custom'; GM.emit('render'); }); return i; };
 
       root.replaceChildren(...[
-        el('label', { class: 'frow' }, el('span', { class: 'flabel', text: '게임 방식' }), gameSel),
-        S.gacha.game !== 'char' ? el('div', { class: 'hint', text: '지금은 카드형입니다. "캐릭터형"으로 바꾸면 아래 설정이 화면에 나옵니다.' }) : null,
         btn('▶ 처음부터 재생', () => { GM.Timeline.pause(); S.time = 0; GM.Timeline.play(); }, 'primary'),
         el('label', { class: 'frow' }, el('span', { class: 'flabel', text: '성급' }), starSel),
 
