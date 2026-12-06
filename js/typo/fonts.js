@@ -15,7 +15,8 @@
     if (!e) return Promise.resolve();
     let p;
     if (e.faces) { // @font-face 를 그대로 옮긴 방식
-      p = Promise.all(e.faces.map((fc) => new FontFace(family, `url("${fc.url}")`, { weight: String(fc.weight || 400), display: 'swap' })
+      p = Promise.all(e.faces.map((fc) => new FontFace(family, `url("${/[^\x00-\x7f]/.test(fc.url) ? encodeURI(fc.url) : fc.url}")`, // 한글 파일 이름은 주소용으로 변환
+ { weight: String(fc.weight || 400), display: 'swap' })
         .load().then((f) => document.fonts.add(f)).catch(() => console.warn('폰트를 못 불러옴:', fc.url))));
     } else if (e.file) {
       const face = new FontFace(family, `url("${e.file}")`, { weight: e.w ? e.w.join(' ') : '400' });

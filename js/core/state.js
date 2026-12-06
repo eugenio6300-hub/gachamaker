@@ -32,6 +32,7 @@
     localFonts: [],   // {id, family, name}
     typos: [],
     bgLib: [],
+    texLib: [],       // 내가 올린 질감 이미지 (에셋 id, js/gacha/bgfx.js)
     theme: null,      // 마지막으로 적용한 전체 테마 프리셋 (js/gacha/themes.js)        // 내 배경 목록 (에셋 id, js/core/bgimage.js)        // 타이포그래피 편집기에서 만든 타이포들 (js/typo/typo-store.js)
     duration: 3,
     // stars: 별 개수(3~6) / lobby: 대기 화면(켜기, 버튼 누르기 전 대기 시간(초)) / quote: 대사 화면(켜기, 유지 시간, 배경색)

@@ -42,7 +42,7 @@
   }
 
   function snapshot() {
-    return JSON.stringify({ stage: S.stage, bg: S.bg, layers: S.layers, slots: S.slots, iconPack: S.iconPack, typos: S.typos, bgLib: S.bgLib, theme: S.theme, localFonts: S.localFonts, duration: S.duration, gacha: S.gacha });
+    return JSON.stringify({ stage: S.stage, bg: S.bg, layers: S.layers, slots: S.slots, iconPack: S.iconPack, typos: S.typos, bgLib: S.bgLib, texLib: S.texLib, theme: S.theme, localFonts: S.localFonts, duration: S.duration, gacha: S.gacha });
   }
 
   function save() {

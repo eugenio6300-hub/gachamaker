@@ -13,6 +13,10 @@
 window.GM.FontList = {
   defaults: { title: 'Ria', body: 'NexonMaplestory', accent: 'ClimateCrisisKorean' },
   list: [
+    { f: 'Pretendard', n: '프리텐다드', w: [200, 600, 900], faces: [
+      { url: 'https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2', weight: 200 },
+      { url: 'https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2', weight: 600 },
+      { url: 'https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2', weight: 900 }] },
     { f: 'NexonMaplestory', n: '메이플스토리체', w: [300, 700], faces: [
       { url: 'https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/MaplestoryOTFLight.woff', weight: 300 },
       { url: 'https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/MaplestoryOTFBold.woff', weight: 700 }] },
@@ -41,5 +45,11 @@ window.GM.FontList = {
     { f: 'YFavorite', n: 'Y최애체', w: [400, 700], faces: [
       { url: 'https://cdn.jsdelivr.net/gh/projectnoonnu/2410-1@1.0/YOnepickTTF-Regular.woff2', weight: 400 },
       { url: 'https://cdn.jsdelivr.net/gh/projectnoonnu/2410-1@1.0/YOnepickTTF-Bold.woff2', weight: 700 }] },
+    { f: 'BusanDandiMyeongjo', n: '부산단디명조', w: [700], faces: [
+      { url: 'https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@l-2/l/부산단디명조B.woff2', weight: 700 }] },
+    { f: 'A2z', n: '에이투지체', w: [200, 600, 800], faces: [
+      { url: 'https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-2ExtraLight.woff2', weight: 200 },
+      { url: 'https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-6SemiBold.woff2', weight: 600 },
+      { url: 'https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-8ExtraBold.woff2', weight: 800 }] },
   ],
 };

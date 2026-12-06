@@ -8,6 +8,8 @@
 
   function build() {
     const box = el('div', { class: 'bgpanel' });
+    // 질감 오버레이: 대기 화면 / 캐릭터 결과 배경에만 (배경 레이어가 있는 곳)
+    const texBox = GM.PanelFx.texture(() => (target === 'lobby' || target === 'char') ? B().TARGETS[target].obj() : null);
     let ups = [];
 
     function slider(label, get, set, min, max, step) {
@@ -50,6 +52,7 @@
         lib.length ? grid : el('div', { class: 'hint', text: '올린 배경 이미지가 여기에 모입니다. 썸네일을 누르면 "적용할 곳"에 들어갑니다.' }),
       ];
       if (!o) parts.push(el('div', { class: 'hint', text: '이 화면의 배경 레이어가 없습니다. (레이어를 지웠다면 "초기화"로 되돌릴 수 있습니다)' }));
+      if (o && (target === 'lobby' || target === 'char')) { texBox.refresh(); parts.push(texBox); }
       else if (cur) {
         fitSel.value = o[T.fit] || 'cover';
         fitSel.addEventListener('change', () => { o[T.fit] = fitSel.value; GM.emit('render'); });

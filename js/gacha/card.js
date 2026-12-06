@@ -16,7 +16,7 @@
     if (l.placeholder === '') return;
     ctx.fillStyle = 'rgba(255,255,255,0.6)';
     ctx.font = `500 52px "${GM.FontList.defaults.body}", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(l.placeholder || '가로형 카드 일러스트를 올려주세요', 0, -20);
+    ctx.fillText(l.placeholder || '가로형 카드 일러스트를 올려주세요', x + W / 2, y + H / 2 - 20);
   }
 
   function drawShine(ctx, l, t, x, y, W, H) {
@@ -36,7 +36,10 @@
     const W = S.stage.w, H = S.stage.h, x = -W / 2, y = -H / 2;
     ctx.save();
     ctx.beginPath(); ctx.rect(x, y, W, H); ctx.clip();
-    drawArt(ctx, l, x, y, W, H);
+    if (GM.BgFx.needsComposite(l)) { // 질감 / 블러 프레임 / 흐리게가 있으면 합성한 결과를 그림 (js/gacha/bgfx.js)
+      ctx.drawImage(GM.BgFx.composite(l, W, H, (c) => drawArt(c, l, 0, 0, W, H)), x, y, W, H);
+    } else drawArt(ctx, l, x, y, W, H);
+    GM.BgFx.vignette(ctx, l, x, y, W, H); // 원형 그라데이션
     if (l.shine) drawShine(ctx, l, t === undefined ? 99 : t, x, y, W, H);
     ctx.restore();
     const frame = GM.Assets.getImage(l.frameRef);

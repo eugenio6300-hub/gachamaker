@@ -14,6 +14,9 @@
 
   function build() {
     const root = el('div', { class: 'panel' });
+    // 배경 효과 칸은 한 번만 만들고 다시 그릴 때 그대로 붙임 (js/ui/panel-fx.js)
+    const texBox = GM.PanelFx.texture(() => C().find('charBg'));
+    const frameBox = GM.PanelFx.frame(() => C().find('charBg'), () => C().find('charArt'));
     let ups = []; // 값 동기화 함수들 (캔버스에서 드래그할 때 숫자 갱신)
 
     /* 슬라이더 + 숫자 칸 한 줄 */
@@ -106,6 +109,8 @@
           btn('배경 이미지', () => pickFile('image/*', async (f) => { GM.BgImage.apply('char', await GM.BgImage.addToLibrary(f)); })),
           btn('내 배경에서 고르기·조정', () => { GM.PanelBg.setTarget('char'); document.querySelector('.tab[data-id=stage]').click(); }),
           bg.art ? btn('배경 이미지 제거', () => { bg.art = null; GM.emit('structure'); GM.emit('render'); }) : null),
+
+        texBox, frameBox,
 
         el('h4', { text: '배치 프리셋' }),
         el('div', { class: 'btnrow' }, Object.entries(C().LAYOUTS).map(([k, t]) => btn(t.name, () => C().applyLayout(k)))),
