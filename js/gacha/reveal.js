@@ -16,16 +16,18 @@
   const current = () => FX[S.gacha.fx] || FX[ORDER[0]];
 
   function timing() {
-    const n = GM.clamp(S.gacha.stars, 3, 6), q = S.gacha.quote, lb = S.gacha.lobby;
+    const ten = S.gacha.mode === 'ten';
+    const n = GM.clamp(ten ? GM.Ten.topStars() : S.gacha.stars, 3, 6), q = S.gacha.quote, lb = S.gacha.lobby; // 10연은 결과 중 최고 성급 색
     const pressAt = lb.on ? Math.max(0.3, lb.hold) : 0;   // 버튼이 눌리는 시각
     const lobbyEnd = lb.on ? pressAt + 0.7 : 0;           // 대기 화면이 사라지는 시각
     const quoteAt = lobbyEnd;
     const fxAt = quoteAt + (q.on ? 0.9 + Math.max(0.3, q.hold) : 0); // 전환 연출 시작
     const cut = fxAt + current().dur;                     // 카드 공개
     const starsAt = cut + 0.9;
-    let end = starsAt + 0.2 * (n - 1) + 0.4 + 1.6;
-    end = Math.max(end, cut + GM.Char.lineEnd() + 1.4); // 캐릭터 대사가 다 나온 뒤 1.4초
-    return { n, pressAt, lobbyEnd, quoteAt, fxAt, cut, cardAt: cut, starsAt, end };
+    const gridAt = ten ? cut + GM.TenSolo.cards().length * S.gacha.ten.soloDur : cut; // 10연: 단독 공개 뒤 격자 시작
+    let end = ten ? gridAt + GM.Ten.showTime() : starsAt + 0.2 * (n - 1) + 0.4 + 1.6;
+    if (!ten && S.gacha.game === 'char') end = Math.max(end, cut + GM.Char.lineEnd() + 1.4); // 캐릭터 대사가 다 나온 뒤 1.4초
+    return { n, pressAt, lobbyEnd, quoteAt, fxAt, cut, cardAt: cut, gridAt, starsAt, end };
   }
 
   /* 자동 타이밍 레이어의 시각을 맞춤
@@ -33,7 +35,7 @@
      autoEnd: 카드 공개 시각 + 이 값에 사라짐 (대사 레이어는 전환 연출 시작 때 사라짐)
      phase 'lobby': 대기 화면이 끝날 때 사라짐 (대기 화면을 끄면 숨김) */
   function sync(setDuration) {
-    GM.Lobby.ensure();
+    GM.Ten.ensureLayer();
     GM.Char.ensureLayers();
     GM.RoleIcon.ensureLayer();
     GM.Char.ensureLine();
@@ -43,7 +45,7 @@
       if ((l.type === 'card' && l.role !== 'lobbyBg') || l.type === 'stars' || l.role === 'name') l.mode = 'single';
       if (!l.game && ((l.type === 'card' && !l.role) || l.role === 'name' || l.type === 'stars')) l.game = 'card';
     });
-    const T = timing(), base = { lobby: 0, quote: T.quoteAt, card: T.cardAt };
+    const T = timing(), base = { lobby: 0, quote: T.quoteAt, card: S.gacha.mode === 'ten' ? T.gridAt : T.cardAt };
     S.layers.forEach((l) => {
       if (l.autoT !== undefined) l.t0 = base[l.anchor || 'card'] + l.autoT;
       if (l.role === 'quote') l.tEnd = T.cut + 0.05; // 대사는 카드 공개 직전까지 유지
@@ -69,13 +71,16 @@
       const qi = GM.Assets.getImage(q.img);
       if (qi) GM.BgImage.draw(ctx, qi, 0, 0, S.stage.w, S.stage.h, GM.BgImage.opts('quote', q));
     }
-    const until = T.cut + 1;
+    const until = S.gacha.mode === 'ten' ? T.cut : T.cut + 1; // 10연은 공개 순간부터 스테이지 배경 위에 결과가 깔림
     if (t >= (fx.dark ? T.quoteAt : T.fxAt) && t < until) fx.back(ctx, t, T, color(T));
   }
 
   function drawFront(ctx, t) {
     const T = timing();
     if (t >= T.fxAt - 0.1 && t < T.cut + 1.2) current().front(ctx, t, T, color(T));
+    if (S.gacha.mode === 'ten' && T.gridAt > T.cut && t >= T.gridAt - 0.12 && t < T.gridAt + 0.6) { // 단독 공개 → 격자 넘어갈 때 섬광
+      util.flash(ctx, t, Object.assign({}, T, { cut: T.gridAt }), color(T), 0.8);
+    }
   }
 
   /* ---- 연출들이 같이 쓰는 도구 ---- */

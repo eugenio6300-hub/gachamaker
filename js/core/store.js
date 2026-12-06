@@ -2,25 +2,33 @@
 (function () {
   const GM = window.GM;
   const S = GM.State;
-  const KEY = 'gachamaker-char.project.v1';
+  const KEY = 'gachamaker.project.v4';
   let timer = 0;
 
   function sample() {
-    // 레이어 순서(아래→위): 대기 화면 / 대사 / (캐릭터 배경·스탠딩·이름·별·포지션·대사는 sync 때 자동 추가). 1920x1080 기준
+    // 레이어 순서(아래→위): 카드 일러스트 / 대사 / 카드 이름 / 별 줄. 위치는 1920x1080 기준
+    const card = GM.Layers.makeCard();
 
     const quote = GM.Layers.makeText({ name: '대사', role: 'quote', text: '“캐릭터 한마디”', anim: 'fade', dur: 0.6, anchor: 'quote', autoT: 0.3, autoEnd: 0 });
     Object.assign(quote.font, { family: GM.FontList.defaults.body, weight: 400, size: 84 });
     quote.fill = { mode: 'solid', c1: '#111111', c2: '#111111' };
     quote.stroke1.on = false; quote.stroke2.on = false; quote.shadow.on = false;
 
-    S.layers = [...lobbySample(), quote];
+    const name = GM.Layers.makeText({ name: '카드 이름', role: 'name', text: '「캐릭터」카드 이름', x: 1380, y: 750, anim: 'slideUp', dur: 0.5, autoT: 0.5 });
+    Object.assign(name.font, { family: GM.FontList.defaults.body, weight: 700, size: 66 });
+    name.fill = { mode: 'solid', c1: '#ffffff', c2: '#ffffff' };
+    name.stroke1.on = false; name.stroke2.on = false;
+    Object.assign(name.shadow, { on: true, a: 0.5, blur: 8, x: 0, y: 3 });
+
+    const stars = GM.Layers.makeStars({ x: 1400, y: 880 });
+    S.layers = [...lobbySample(), card, quote, name, stars];
     GM.Reveal.sync(true);
   }
 
-  /* 대기 화면 샘플: 배경 / 타이틀 / 보유 재화 / 뽑기 버튼 2개 */
+  /* 대기 화면 샘플: 배너 / 타이틀 / 보유 재화 / 뽑기 버튼 2개 */
   function lobbySample() {
     const lob = { phase: 'lobby', anim: 'none' };
-    const bg = GM.Layers.makeCard(Object.assign({ name: '대기 화면 배경', role: 'lobbyBg', shine: false, placeholder: '' }, lob));
+    const bg = GM.Layers.makeCard(Object.assign({ name: '배너 일러스트', role: 'lobbyBg', shine: false, placeholder: '대기 화면 배너 일러스트를 올려주세요' }, lob));
     delete bg.autoT;
     const title = GM.Layers.makeTypo(GM.TypoStore.sample().id, Object.assign({ name: '배너 타이틀', x: 560, y: 190, scale: 0.85 }, lob));
     const icon = GM.Layers.makeImage('slot:cur1', '보유 재화 아이콘', Object.assign({ x: 1530, y: 70, scale: 0.26 }, lob));
@@ -56,7 +64,9 @@
         const ip = d.iconPack || {};
         S.iconPack = { starStyle: ip.starStyle || base.iconPack.starStyle, starColors: Object.assign(base.iconPack.starColors, ip.starColors), cur: Object.assign(base.iconPack.cur, ip.cur), custom: Object.assign(base.iconPack.custom, ip.custom) };
         const dg = d.gacha || {};
-        S.gacha = Object.assign({}, base.gacha, dg, { quote: Object.assign({}, base.gacha.quote, dg.quote), lobby: Object.assign({}, base.gacha.lobby, dg.lobby), game: 'char', mode: 'single' }); // 캐릭터 가챠 전용
+        const ten = Object.assign({}, base.gacha.ten, dg.ten);
+        ten.slots.forEach((s) => { if (s.name === undefined) s.name = ''; });
+        S.gacha = Object.assign({}, base.gacha, dg, { quote: Object.assign({}, base.gacha.quote, dg.quote), lobby: Object.assign({}, base.gacha.lobby, dg.lobby), ten });
         GM.Reveal.sync(false);
         S.time = S.duration;
         S.selectedId = null;

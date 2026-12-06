@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>캐릭터 가챠메이커</title>
+  <title>가챠메이커</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/panels.css">
   <link rel="stylesheet" href="css/mobile.css">
@@ -12,9 +12,10 @@
 </head>
 <body>
   <header id="top">
-    <h1>캐릭터 가챠메이커 <small>v1.0</small></h1>
+    <h1>가챠메이커 <small>v1.4</small></h1>
     <div class="spacer"></div>
     <button id="btn-help" class="btn">❓ 사용법</button>
+    <button id="btn-ooc" class="btn">📋 OOC</button>
     <button id="btn-typo" class="btn">✏️ 타이포 편집기</button>
     <button id="btn-png" class="btn primary">PNG 내보내기</button>
     <button id="btn-gif" class="btn primary">🎞 GIF 내보내기</button>
@@ -50,7 +51,6 @@
   <script src="js/assets/iconpack-data.js"></script>
   <script src="js/assets/iconpack.js"></script>
   <script src="js/assets/role-icons-data.js"></script>
-  <script src="js/assets/role-icons-data2.js"></script>
   <script src="js/assets/textures-data.js"></script>
   <script src="js/typo/font-list.js"></script>
   <script src="js/typo/fonts.js"></script>
@@ -62,9 +62,10 @@
   <script src="js/gacha/card.js"></script>
   <script src="js/gacha/starrow.js"></script>
   <script src="js/gacha/button.js"></script>
+  <script src="js/gacha/tengrid.js"></script>
+  <script src="js/gacha/tensolo.js"></script>
   <script src="js/gacha/char.js"></script>
   <script src="js/gacha/roleicon.js"></script>
-  <script src="js/gacha/lobby.js"></script>
   <script src="js/gacha/themes.js"></script>
   <script src="js/gacha/reveal.js"></script>
   <!-- 가챠 연출 5종 (순서 = 선택 목록 순서) -->
@@ -81,6 +82,7 @@
   <script src="js/ui/panel-card.js"></script>
   <script src="js/ui/inspector-card.js"></script>
   <script src="js/ui/panel-lobby.js"></script>
+  <script src="js/ui/panel-ten.js"></script>
   <script src="js/ui/panel-char.js"></script>
   <script src="js/ui/inspector-lobby.js"></script>
   <script src="js/ui/panel-layers.js"></script>
@@ -95,11 +97,13 @@
   <script src="js/typo/typo-canvas.js"></script>
   <script src="js/typo/typo-editor.js"></script>
   <script src="js/typo/typo-inspector.js"></script>
-  <!-- 팝업: 사용법 -->
+  <!-- 팝업: 사용법 / OOC 복사 -->
   <script src="js/ui/modal.js"></script>
   <script src="js/ui/crop.js"></script>
   <script src="js/ui/help-data.js"></script>
   <script src="js/ui/help.js"></script>
+  <script src="js/ui/ooc-data.js"></script>
+  <script src="js/ui/ooc.js"></script>
   <script src="js/export/gif.js"></script>
   <script src="js/main.js"></script>
 </body>

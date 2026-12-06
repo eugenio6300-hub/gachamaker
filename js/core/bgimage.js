@@ -44,7 +44,7 @@
     lobby: { name: '대기 화면 배경', obj: layer('lobbyBg'), ref: 'art', fit: 'bfit', scale: 'artScale', x: 'artX', y: 'artY' },
     quote: { name: '대사 화면 배경 (화이트 섬광)', obj: () => S.gacha.quote, ref: 'img', fit: 'bfit', scale: 'bscale', x: 'bx', y: 'by' },
     char: { name: '캐릭터 결과 배경', obj: layer('charBg'), ref: 'art', fit: 'bfit', scale: 'artScale', x: 'artX', y: 'artY' },
-    stage: { name: '기본 배경 (화면 탭)', obj: () => S.bg, ref: 'imageRef', fit: 'fit', scale: 'bscale', x: 'bx', y: 'by' },
+    stage: { name: '10연 결과 / 기본 배경', obj: () => S.bg, ref: 'imageRef', fit: 'fit', scale: 'bscale', x: 'bx', y: 'by' },
   };
 
   /* 대상의 조정값을 draw()에 넘길 모양으로 */

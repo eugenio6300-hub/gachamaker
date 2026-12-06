@@ -7,7 +7,7 @@
 
   const mq = matchMedia('(max-width: 760px), (max-height: 500px) and (max-width: 1000px)'); // css/mobile.css 와 같은 조건
   const isMobile = () => mq.matches;
-  const ICON = { text: 'T', card: '▤', stars: '★', button: '◉', typo: 'Ŧ', char: '☺', roleicon: '⚔', image: '▣' };
+  const ICON = { text: 'T', card: '▤', stars: '★', button: '◉', tengrid: '▦', typo: 'Ŧ', char: '☺', roleicon: '⚔', image: '▣' };
   let open = true; // 모바일: 선택한 레이어의 속성을 펼쳐둘지
   let INSP = null, RIGHT = null; // 속성창과 PC 오른쪽 자리 (처음에 한 번 잡아둠: 옮긴 뒤엔 id로 못 찾을 수 있음)
 

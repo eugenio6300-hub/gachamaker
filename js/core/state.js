@@ -36,9 +36,14 @@
     theme: null,      // 마지막으로 적용한 전체 테마 프리셋 (js/gacha/themes.js)        // 내 배경 목록 (에셋 id, js/core/bgimage.js)        // 타이포그래피 편집기에서 만든 타이포들 (js/typo/typo-store.js)
     duration: 3,
     // stars: 별 개수(3~6) / lobby: 대기 화면(켜기, 버튼 누르기 전 대기 시간(초)) / quote: 대사 화면(켜기, 유지 시간, 배경색)
+    // mode: 'single' 단발 / 'ten' 10연
+    // ten: 최저/최고 성급, 카드 등장 간격(초), 성급별 기본 일러(art[성급]), 10장(나오는 순서대로 성급/일러)
+    // solo: 최고 성급 카드 단독 공개, soloDur: 한 장당 공개 시간(초) / 카드별 name: 단독 공개 때 이름
     // fxColor: 연출 색 ('auto' 성급 따라감 / 파랑·보라·금색·분홍 / 'custom' 직접 지정 fxCustom)
-    // 캐릭터 가챠 전용: game은 항상 'char', mode는 항상 'single'. charTheme: 캐릭터 화면 테마
-    gacha: { game: 'char', charTheme: 'white', mode: 'single', fxColor: 'auto', fxCustom: { c1: '#ffffff', c2: '#7cc4f4' },
+    // game: 'card' 카드형(가로 카드 일러) / 'char' 캐릭터형(투명 스탠딩 일러), charTheme: 캐릭터 모드 테마
+    gacha: { game: 'card', charTheme: 'white', mode: 'single', fxColor: 'auto', fxCustom: { c1: '#ffffff', c2: '#7cc4f4' },
+      ten: { min: 3, max: 5, per: 0.18, art: {}, solo: true, soloDur: 2.8,
+        slots: [3, 4, 3, 3, 4, 3, 3, 4, 3, 5].map((n) => ({ id: GM.uid('r'), stars: n, art: null, name: '' })) },
       fx: 'flash', stars: 5, lobby: { on: true, hold: 1.5 }, quote: { on: true, hold: 1.8, bg: '#ffffff' } },
   });
 
